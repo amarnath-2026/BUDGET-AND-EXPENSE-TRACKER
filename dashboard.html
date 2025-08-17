@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Amar Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-body">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">💰 Amar Tracker</div>
+    <div class="profile-info">
+      <img id="profilePic" class="avatar" alt="User">
+      <span id="displayUsername"></span>
+    </div>
+    <nav>
+      <a href="#" class="active">📊 Dashboard</a>
+      <a href="#">📝 Expenses</a>
+      <a href="#">📈 Analytics</a>
+      <a href="#">⚙️ Settings</a>
+      <a href="#" id="logoutBtn">🚪 Logout</a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="dashboard-content">
+
+    <!-- Top Summary Cards -->
+    <section class="summary-cards">
+      <div class="card kpi">
+        <h3>Total Budget</h3>
+        <p class="stat">$<span id="totalBudget">0</span></p>
+      </div>
+      <div class="card kpi">
+        <h3>Total Spent</h3>
+        <p class="stat spent">$<span id="totalSpent">0</span></p>
+      </div>
+      <div class="card kpi">
+        <h3>Remaining Balance</h3>
+        <p class="stat remaining">$<span id="remainingBalance">0</span></p>
+        <div class="progress-bar"><div id="progressFill"></div></div>
+      </div>
+    </section>
+
+    <!-- Two Column Layout -->
+    <section class="grid-2">
+      <!-- Left Col -->
+      <div>
+        <!-- Budget Input -->
+        <div class="card">
+          <h2>Update Budget</h2>
+          <input type="number" id="budgetInput" placeholder="Enter Budget">
+          <button id="setBudgetBtn" class="btn">Update</button>
+        </div>
+
+        <!-- Expense Form -->
+        <div class="card">
+          <h2>Add Expense</h2>
+          <form id="expenseForm">
+            <input type="number" id="expenseAmount" placeholder="Amount" required>
+            <select id="expenseCategory" required>
+              <option value="">Select Category</option>
+              <option value="Food">🍔 Food</option>
+              <option value="Travel">🚗 Travel</option>
+              <option value="Books">📚 Books</option>
+              <option value="Entertainment">🎬 Entertainment</option>
+              <option value="Other">💡 Other</option>
+            </select>
+            <input type="date" id="expenseDate" required>
+            <button type="submit" class="btn full">+ Add Expense</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Right Col (Analytics beside, not below) -->
+      <div>
+        <div class="card">
+          <h2>Analytics</h2>
+          <canvas id="expenseChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Expense History below -->
+    <section class="card">
+      <h2>Expense History</h2>
+      <table id="expenseTable">
+        <thead>
+          <tr><th>Amount</th><th>Category</th><th>Date</th><th>Actions</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+  </main>
+
+  <!-- Footer fixed at bottom -->
+  <footer class="footer">
+    © 2025 Amar Expense Tracker. All rights reserved.
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
